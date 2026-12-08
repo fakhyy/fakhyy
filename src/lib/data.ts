@@ -48,6 +48,7 @@ const projects = [
     tags: ['TypeScript', 'AI', 'Open Source'],
     href: 'https://github.com/fakhyy/storyme-ai',
     accent: 'bg-indigo-400',
+    status: "#fyp"
   },
   {
     name: 'Retemp',
@@ -57,14 +58,6 @@ const projects = [
     href: 'https://www.npmjs.com/package/@fakhyy/retemp',
     accent: 'bg-orange-400',
   },
-  // {
-  //   name: 'fakhyy',
-  //   description:
-  //     'A personal website for sharing projects, writing, experiments, and thoughts on software engineering, Rust, TypeScript, systems, mathematics, physics, and philosophy.',
-  //   tags: ['TanStack Start', 'TypeScript', 'Rust'],
-  //   href: 'https://github.com/fakhyy/fakhyy.git',
-  //   accent: 'bg-sky-400',
-  // },
 ]
 
 export { languages, stack, projects }

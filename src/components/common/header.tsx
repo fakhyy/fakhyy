@@ -10,7 +10,7 @@ export function Header() {
 
   return (
     <header className="fixed mx-4 top-0 left-0 right-0 z-50 flex items-center justify-between bg-background/80 sm:pl-2 sm:pr-2 py-4 backdrop-blur-sm max-w-2xl sm:mx-auto">
-      <div className="flex gap-4 items-center rounded-full pl-4">
+      <div className="flex gap-4 items-center rounded-full md:pl-2">
         <a href="/">
           <img src={logo} alt="" className="size-12" />
         </a>

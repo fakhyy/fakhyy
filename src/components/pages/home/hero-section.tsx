@@ -1,4 +1,3 @@
-import { useNavigate, useRouter } from '@tanstack/react-router'
 import {
   DailyDevIcon,
   EmailIcon,
@@ -38,13 +37,12 @@ const socialLinks = [
 ]
 
 export function HeroSection() {
-  let navigate = useNavigate()
 
   return (
-    <section id="hero" className="space-y-8 mt-14">
+    <section id="hero" className="space-y-8 mt-7 md:mt-14">
       <div className="space-y-4">
         <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
-          Software Engineer · Builder · Curious mind
+          Software Engineer · Explorer · Curious mind
         </p>
 
         <h1 className="text-5xl font-luckiest-guy tracking-wide sm:text-6xl">
@@ -65,10 +63,15 @@ export function HeroSection() {
                   <Button
                     variant="outline"
                     size="icon-lg"
-                    onClick={() =>
-                      navigate({
-                        href: link.href,
-                      })
+                    render={
+                      <a
+                        href={
+                          link.name === 'Gmail'
+                            ? `mailto:${link.href}`
+                            : link.href
+                        }
+                        target="_blank"
+                      />
                     }
                   />
                 }

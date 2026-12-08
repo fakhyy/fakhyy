@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { ArrowUpRightIcon } from 'lucide-react'
 import { SectionTitle } from '~/components/common'
+import { Button } from '~/components/ui/button'
 import { projects } from '~/lib/data'
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
@@ -80,15 +81,20 @@ export function ProjectSection() {
         ))}
       </div>
       <div className="mt-5 flex justify-end">
-        <a
-          href="https://github.com/fakhyy"
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Explore more on GitHub
-          <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />{' '}
-        </a>
+        <Button
+          variant="ghost"
+          className='font-normal text-muted-foreground'
+          render={
+            <a
+              href="https://github.com/fakhyy"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Explore more on GitHub
+              <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />{' '}
+            </a>
+          }
+        />
       </div>
     </section>
   )
