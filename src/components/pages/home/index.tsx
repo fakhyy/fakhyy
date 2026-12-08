@@ -1,6 +1,5 @@
 import { Footer, Header } from '~/components/common'
 import { ContactSection } from './contact-section'
-import { StackSection } from './stack-section'
 import { LanguageSection } from './language-section'
 import { ProjectSection } from './project-section'
 import { AboutSection } from './about-section'
@@ -15,7 +14,6 @@ export function HomePage() {
         <AboutSection />
         <ProjectSection />
         <LanguageSection />
-        <StackSection />
         <ContactSection />
         <Footer />
       </div>

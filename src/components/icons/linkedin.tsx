@@ -3,11 +3,12 @@ export function LinkedinIcon() {
     <svg
       version="1.1"
       id="logo-linkedin"
-      className="size-5 fill-foreground"
+      className="size-5"
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
       viewBox="0 0 504.4 504.4"
       xmlSpace="preserve"
+      fill="currentColor"
     >
       <g strokeWidth="0"></g>
       <g strokeLinecap="round" strokeLinejoin="round"></g>

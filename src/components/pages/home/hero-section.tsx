@@ -1,8 +1,25 @@
-import { ArrowUpRightIcon } from 'lucide-react'
-import { DailyDevIcon, GithubIcon, LinkedinIcon } from '~/components/icons'
+import { useNavigate, useRouter } from '@tanstack/react-router'
+import {
+  DailyDevIcon,
+  EmailIcon,
+  GithubIcon,
+  LinkedinIcon,
+} from '~/components/icons'
+import { Button } from '~/components/ui/button'
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from '~/components/ui/tooltip'
 import { SOCIAL_LINKS } from '~/lib/constant'
 
 const socialLinks = [
+  {
+    name: 'Gmail',
+    href: SOCIAL_LINKS.email,
+    icon: EmailIcon,
+  },
   {
     name: 'Daily Dev',
     href: SOCIAL_LINKS.dailyDev,
@@ -20,37 +37,11 @@ const socialLinks = [
   },
 ]
 
-export function SocialLinkCard({
-  link,
-}: {
-  link: (typeof socialLinks)[number]
-}) {
-  return link.name === 'Email' ? (
-    <a
-      href={link.href}
-      className="group flex items-center gap-3 rounded-xl border-2  p-4 transition-colors hover:bg-accent/50 dark:hover:bg-accent/20"
-    >
-      <link.icon />
-      <span className="text-sm">{link.name}</span>
-      <ArrowUpRightIcon className="ml-auto size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </a>
-  ) : (
-    <a
-      href={link.href}
-      target="_blank"
-      rel="noreferrer"
-      className="group flex items-center gap-3 rounded-xl border-2  p-4 transition-colors hover:bg-accent/50 dark:hover:bg-accent/20"
-    >
-      <link.icon />
-      <span className="text-sm">{link.name}</span>
-      <ArrowUpRightIcon className="ml-auto size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </a>
-  )
-}
-
 export function HeroSection() {
+  let navigate = useNavigate()
+
   return (
-    <section id="hero" className="space-y-8 mt-10">
+    <section id="hero" className="space-y-8 mt-14">
       <div className="space-y-4">
         <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
           Software Engineer · Builder · Curious mind
@@ -65,10 +56,29 @@ export function HeroSection() {
           Software engineer exploring code, systems, and the ideas behind them.
         </p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {socialLinks.map((link) => (
-          <SocialLinkCard key={link.name} link={link} />
-        ))}
+      <div className="flex gap-2">
+        <TooltipProvider delay={1}>
+          {socialLinks.map((link) => (
+            <Tooltip key={link.name}>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon-lg"
+                    onClick={() =>
+                      navigate({
+                        href: link.href,
+                      })
+                    }
+                  />
+                }
+              >
+                <link.icon />
+              </TooltipTrigger>
+              <TooltipPopup className="text-sm">{link.name}</TooltipPopup>
+            </Tooltip>
+          ))}
+        </TooltipProvider>
       </div>
     </section>
   )
