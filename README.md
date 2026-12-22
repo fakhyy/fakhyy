@@ -3,5 +3,5 @@
 </p>
 
 
-### Achievements:
+### Contributions:
 [![@fakhyy Astro contributions](https://astro.badg.es/v2/contributor/fakhyy.svg)](https://astro.badg.es/contributor/fakhyy/)
