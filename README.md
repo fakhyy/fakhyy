@@ -1,6 +1,4 @@
-# Hi 👋, I'm M. Fakhar Sultan
-
-### Full Stack Developer
+## Full Stack Developer
 
 - 📫 How to reach me **hello@fakhyy.com**
 
